@@ -7,6 +7,7 @@ import com.milkcocoa.info.colotok.core.provider.details.ProviderConfig.AutoFlash
 import com.milkcocoa.info.colotok.util.color.AnsiColor
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertSame
 import kotlin.time.Duration.Companion.seconds
 
@@ -41,6 +42,17 @@ class ProviderConfigWithEnvTest {
         }
 
         assertEquals(25, config.level.levelInt)
+    }
+
+    @Test
+    fun rejects_conflicting_log_level_settings() {
+        val config = FileProviderConfig()
+
+        val error = assertFailsWith<IllegalArgumentException> {
+            config.withEnv("FILE", mapOf("FILE__LOG_LEVEL" to "INFO", "FILE__LOG_LEVEL_VALUE" to "25"))
+        }
+
+        assertEquals("Cannot specify both FILE__LOG_LEVEL and FILE__LOG_LEVEL_VALUE", error.message)
     }
 
     @Test

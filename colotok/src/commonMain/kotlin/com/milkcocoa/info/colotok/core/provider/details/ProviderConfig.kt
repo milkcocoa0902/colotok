@@ -53,10 +53,9 @@ interface ProviderConfig {
         val envLevel = env.get("${pName}__LOG_LEVEL")
         val envLevelValue = env.get("${pName}__LOG_LEVEL_VALUE")?.toIntOrNull()
 
-        val effectiveLevel = when{
+        val effectiveLevel = when {
             envLevel != null && envLevelValue != null -> {
-                // neither specified
-                throw IllegalStateException("")
+                throw IllegalArgumentException("Cannot specify both ${pName}__LOG_LEVEL and ${pName}__LOG_LEVEL_VALUE")
             }
 
             envLevel != null -> {

@@ -14,7 +14,7 @@ import kotlin.time.Duration.Companion.seconds
 
 class ConsoleProviderConfigWithEnvTest {
     @Test
-    fun applies_console_colors_and_shared_provider_settings() {
+    fun applies_case_insensitive_console_colors_and_shared_provider_settings() {
         val config = ConsoleProviderConfig()
         val providerConfig: ProviderConfig = config
 
@@ -24,11 +24,11 @@ class ConsoleProviderConfigWithEnvTest {
                 "TERMINAL__LOG_LEVEL" to "INFO",
                 "TERMINAL__AUTOFLASH_INTERVAL_SECONDS" to "60",
                 "TERMINAL__CONSOLE_COLORIZE" to "FaLsE",
-                "TERMINAL__CONSOLE_COLOR__TRACE" to "CYAN",
-                "TERMINAL__CONSOLE_COLOR__DEBUG" to "WHITE",
-                "TERMINAL__CONSOLE_COLOR__INFO" to "BLUE",
-                "TERMINAL__CONSOLE_COLOR__WARN" to "MAGENTA",
-                "TERMINAL__CONSOLE_COLOR__ERROR" to "YELLOW"
+                "TERMINAL__CONSOLE_COLOR__TRACE" to "cyan",
+                "TERMINAL__CONSOLE_COLOR__DEBUG" to "White",
+                "TERMINAL__CONSOLE_COLOR__INFO" to "bLuE",
+                "TERMINAL__CONSOLE_COLOR__WARN" to "magenta",
+                "TERMINAL__CONSOLE_COLOR__ERROR" to "Yellow"
             )
         )
 
