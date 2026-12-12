@@ -105,6 +105,8 @@ abstract interface com.milkcocoa.info.colotok.core.provider.details/ProviderConf
         abstract fun <get-metricsSpec>(): com.milkcocoa.info.colotok.core.metrics/MetricsCollectorSpec // com.milkcocoa.info.colotok.core.provider.details/ProviderConfig.metricsSpec.<get-metricsSpec>|<get-metricsSpec>(){}[0]
         abstract fun <set-metricsSpec>(com.milkcocoa.info.colotok.core.metrics/MetricsCollectorSpec) // com.milkcocoa.info.colotok.core.provider.details/ProviderConfig.metricsSpec.<set-metricsSpec>|<set-metricsSpec>(com.milkcocoa.info.colotok.core.metrics.MetricsCollectorSpec){}[0]
 
+    open fun withEnv(kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String>) // com.milkcocoa.info.colotok.core.provider.details/ProviderConfig.withEnv|withEnv(kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+
     sealed interface AutoFlash { // com.milkcocoa.info.colotok.core.provider.details/ProviderConfig.AutoFlash|null[0]
         final class Enabled : com.milkcocoa.info.colotok.core.provider.details/ProviderConfig.AutoFlash { // com.milkcocoa.info.colotok.core.provider.details/ProviderConfig.AutoFlash.Enabled|null[0]
             constructor <init>(kotlin.time/Duration = ...) // com.milkcocoa.info.colotok.core.provider.details/ProviderConfig.AutoFlash.Enabled.<init>|<init>(kotlin.time.Duration){}[0]
@@ -628,6 +630,8 @@ final object com.milkcocoa.info.colotok.core.level/LevelInt { // com.milkcocoa.i
 }
 
 final object com.milkcocoa.info.colotok.core.level/LogLevel { // com.milkcocoa.info.colotok.core.level/LogLevel|null[0]
+    final fun of(kotlin/String): com.milkcocoa.info.colotok.core.level/Level // com.milkcocoa.info.colotok.core.level/LogLevel.of|of(kotlin.String){}[0]
+
     final object DEBUG : com.milkcocoa.info.colotok.core.level/Level // com.milkcocoa.info.colotok.core.level/LogLevel.DEBUG|null[0]
 
     final object ERROR : com.milkcocoa.info.colotok.core.level/Level // com.milkcocoa.info.colotok.core.level/LogLevel.ERROR|null[0]

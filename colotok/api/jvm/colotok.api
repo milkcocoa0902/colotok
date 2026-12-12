@@ -139,6 +139,7 @@ public final class com/milkcocoa/info/colotok/core/level/LevelKt {
 
 public final class com/milkcocoa/info/colotok/core/level/LogLevel {
 	public static final field INSTANCE Lcom/milkcocoa/info/colotok/core/level/LogLevel;
+	public final fun of (Ljava/lang/String;)Lcom/milkcocoa/info/colotok/core/level/Level;
 }
 
 public final class com/milkcocoa/info/colotok/core/level/LogLevel$DEBUG : com/milkcocoa/info/colotok/core/level/Level {
@@ -474,6 +475,7 @@ public final class com/milkcocoa/info/colotok/core/provider/builtin/console/Cons
 	public fun setMetricsSpec (Lcom/milkcocoa/info/colotok/core/metrics/MetricsCollectorSpec;)V
 	public fun setTraceLevelColor (Lcom/milkcocoa/info/colotok/util/color/AnsiColor;)V
 	public fun setWarnLevelColor (Lcom/milkcocoa/info/colotok/util/color/AnsiColor;)V
+	public fun withEnv (Ljava/lang/String;Ljava/util/Map;)V
 }
 
 public final class com/milkcocoa/info/colotok/core/provider/builtin/file/FileProvider : com/milkcocoa/info/colotok/core/provider/details/Provider {
@@ -499,6 +501,7 @@ public final class com/milkcocoa/info/colotok/core/provider/builtin/file/FilePro
 	public fun setLevel (Lcom/milkcocoa/info/colotok/core/level/Level;)V
 	public fun setMetricsSpec (Lcom/milkcocoa/info/colotok/core/metrics/MetricsCollectorSpec;)V
 	public final fun setRotation (Lcom/milkcocoa/info/colotok/core/provider/rotation/Rotation;)V
+	public fun withEnv (Ljava/lang/String;Ljava/util/Map;)V
 }
 
 public final class com/milkcocoa/info/colotok/core/provider/builtin/file/FileSystem_jvmKt {
@@ -528,6 +531,7 @@ public final class com/milkcocoa/info/colotok/core/provider/builtin/stream/Strea
 	public fun setLevel (Lcom/milkcocoa/info/colotok/core/level/Level;)V
 	public fun setMetricsSpec (Lcom/milkcocoa/info/colotok/core/metrics/MetricsCollectorSpec;)V
 	public final fun setOutputStreamBuilder (Lkotlin/jvm/functions/Function0;)V
+	public fun withEnv (Ljava/lang/String;Ljava/util/Map;)V
 }
 
 public abstract interface class com/milkcocoa/info/colotok/core/provider/details/IProvider : java/lang/AutoCloseable {
@@ -610,6 +614,7 @@ public abstract interface class com/milkcocoa/info/colotok/core/provider/details
 	public abstract fun setFormatter (Lcom/milkcocoa/info/colotok/core/formatter/details/Formatter;)V
 	public abstract fun setLevel (Lcom/milkcocoa/info/colotok/core/level/Level;)V
 	public abstract fun setMetricsSpec (Lcom/milkcocoa/info/colotok/core/metrics/MetricsCollectorSpec;)V
+	public fun withEnv (Ljava/lang/String;Ljava/util/Map;)V
 }
 
 public abstract interface class com/milkcocoa/info/colotok/core/provider/details/ProviderConfig$AutoFlash {
@@ -633,6 +638,10 @@ public final class com/milkcocoa/info/colotok/core/provider/details/ProviderConf
 	public final fun getInterval-UwyO8pc ()J
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/milkcocoa/info/colotok/core/provider/details/ProviderConfig$DefaultImpls {
+	public static fun withEnv (Lcom/milkcocoa/info/colotok/core/provider/details/ProviderConfig;Ljava/lang/String;Ljava/util/Map;)V
 }
 
 public final class com/milkcocoa/info/colotok/core/provider/rotation/DateBaseRotation : com/milkcocoa/info/colotok/core/provider/rotation/Rotation {

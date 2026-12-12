@@ -33,6 +33,10 @@ public abstract interface class com/milkcocoa/info/colotok/core/provider/details
 	public abstract fun setBufferSize (I)V
 }
 
+public final class com/milkcocoa/info/colotok/core/provider/details/AsyncProviderConfig$DefaultImpls {
+	public static fun withEnv (Lcom/milkcocoa/info/colotok/core/provider/details/AsyncProviderConfig;Ljava/lang/String;Ljava/util/Map;)V
+}
+
 public final class com/milkcocoa/info/colotok/core/provider/details/ProviderExtensionKt {
 	public static final fun writeAsync (Lcom/milkcocoa/info/colotok/core/provider/details/IProvider;Lcom/milkcocoa/info/colotok/core/logger/LogRecord;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }

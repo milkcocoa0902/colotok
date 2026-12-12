@@ -44,5 +44,6 @@ public final class com/milkcocoa/info/colotok/core/provider/loki/LokiProviderCon
 	public fun setLevel (Lcom/milkcocoa/info/colotok/core/level/Level;)V
 	public final fun setLogStream (Ljava/util/Map;)V
 	public fun setMetricsSpec (Lcom/milkcocoa/info/colotok/core/metrics/MetricsCollectorSpec;)V
+	public fun withEnv (Ljava/lang/String;Ljava/util/Map;)V
 }
 
