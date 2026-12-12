@@ -12,6 +12,8 @@
 [Releases](https://github.com/milkcocoa0902/colotok/releases) ·
 [Issues](https://github.com/milkcocoa0902/colotok/issues)
 
+[What's new in 1.0.1](docs/Writerside/topics/Release-Notes-1.0.1.md)
+
 Colotok lets shared Kotlin code create one log event and route it to any combination of console,
 file, stream, Grafana Loki, AWS CloudWatch, or your own provider. It includes structured logging,
 MDC, configurable formatting, file rotation, runtime metrics, buffered remote delivery, and
@@ -37,7 +39,7 @@ structured context, file rotation, a remote log destination, or a reusable provi
 
 ## Quick start
 
-Add Colotok `1.0.0` to your project:
+Add Colotok `1.0.1` to your project:
 
 Add the root artifact to `commonMain`. Gradle module metadata selects the appropriate target
 variant; do not add target-suffixed coordinates such as `-jvm`, `-android`, or `-js` manually.
@@ -46,7 +48,7 @@ variant; do not add target-suffixed coordinates such as `-jvm`, `-android`, or `
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.milkcocoa0902:colotok:1.0.0")
+            implementation("io.github.milkcocoa0902:colotok:1.0.1")
         }
     }
 }
@@ -87,7 +89,7 @@ suspend fun stopLogging() {
 Enable the Kotlin serialization compiler plugin when your log event types use `@Serializable`.
 Use the same version as the Kotlin Gradle plugin in your project.
 
-Colotok 1.0.0 is built with Kotlin/KGP **2.4.21**. Use Kotlin 2.4.21 for JS/Node:
+Colotok 1.0.1 is built with Kotlin/KGP **2.4.21**. Use Kotlin 2.4.21 for JS/Node:
 Kotlin 2.3.21 cannot read the JS KLIB ABI produced by 2.4.21.
 See [compiler compatibility](quality/consumers/README.md#compiler-compatibility) for the tested compiler and platform combinations.
 
@@ -163,7 +165,7 @@ Add the Loki integration beside the core dependency:
 
 ```kotlin
 commonMain.dependencies {
-    implementation("io.github.milkcocoa0902:colotok-loki:1.0.0")
+    implementation("io.github.milkcocoa0902:colotok-loki:1.0.1")
 }
 ```
 
@@ -172,7 +174,7 @@ CloudWatch, coroutines, and SLF4J setup.
 
 ## Modules and supported targets
 
-| Module | Purpose | Supported targets in 1.0.0 |
+| Module | Purpose | Supported targets in 1.0.1 |
 | --- | --- | --- |
 | `colotok` | Core logger, formatters, MDC, console/file/stream providers, rotation, metrics | JVM, Android, JS/Node, iOS Arm64, iOS Simulator Arm64, macOS Arm64 |
 | `colotok-coroutines` | Suspending log calls and buffered `AsyncProvider` support | JVM, Android, JS/Node, iOS Arm64, iOS Simulator Arm64, macOS Arm64 |
@@ -181,7 +183,7 @@ CloudWatch, coroutines, and SLF4J setup.
 | `colotok-slf4j` | SLF4J 1.7 binding | JVM |
 | `colotok-slf4j2` | SLF4J 2.x binding | JVM |
 
-Apple x86 targets (`iosX64` and `macosX64`) are not supported in 1.0.0. Check this table before
+Apple x86 targets (`iosX64` and `macosX64`) are not supported in 1.0.1. Check this table before
 adopting Colotok for a target not explicitly listed above.
 
 ## Choosing a Kotlin logging library
@@ -204,6 +206,11 @@ integrations vary by module and release.
 ## Core capabilities
 
 ### Providers and formatting
+
+Configure a provider's log level and periodic flushing at startup with `ProviderConfig.withEnv()`.
+On JVM, `ConsoleProviderConfig.withEnv()` also accepts ANSI color settings.
+See [environment variable configuration](docs/Writerside/topics/02-01-provider-configuration.md#environment-variable-configuration)
+for the supported keys.
 
 - Built-in `ConsoleProvider`, `FileProvider`, and `StreamProvider`.
 - Custom `Provider` for local destinations and buffered `AsyncProvider` for remote destinations.
@@ -237,15 +244,16 @@ Providers use the following delivery and shutdown behavior:
   duplicate records if a destination accepted only part of the failed request; delivery is not
   exactly once, and bounded buffers can still reject or drop records under pressure.
 - Providers attempt to publish batches at threshold multiples, at the retention limit, on
-  explicit `flush()`, and during graceful shutdown. Built-in providers also flush every 30 seconds
-  by default. Set `autoFlash` to `ProviderConfig.AutoFlash.Disabled` to disable periodic flushing.
+  explicit `flush()`, and during graceful shutdown. Built-in providers have a default 30-second
+  flush interval. The JS/Node console provider always runs with periodic flushing disabled.
+  Set `autoFlash` to `ProviderConfig.AutoFlash.Disabled` to disable periodic flushing elsewhere.
 - A periodic or explicit flush, or graceful shutdown, retries a failed batch at the retention limit.
   Incoming records are dropped while the buffer is full.
 - `flush()` waits for records accepted before its marker while the provider is open. Its timeout
   includes enqueueing the marker and waiting for its processing; the default is one second.
   An explicit flush failure is reported to its caller, and the provider continues processing.
   If the final flush during graceful shutdown fails, `join()` reports that failure.
-- `ColotokLoggerContext.shutdown()` gracefully drains and closes providers. In 1.0.0,
+- `ColotokLoggerContext.shutdown()` gracefully drains and closes providers.
   `forceShutdown()` requests cancellation and may lose queued records. It returns
   without waiting for worker termination or resource release.
 
