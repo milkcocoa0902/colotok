@@ -49,7 +49,7 @@ interface ProviderConfig {
 
 
 
-    fun withEnv(pName: String, env: Map<String, String>): ProviderConfig {
+    fun withEnv(pName: String, env: Map<String, String>) {
         val envLevel = env.get("${pName}__LOG_LEVEL")
         val envLevelValue = env.get("${pName}__LOG_LEVEL_VALUE")?.toIntOrNull()
 
@@ -108,7 +108,5 @@ interface ProviderConfig {
 
         this.autoFlash = effectiveFlash
         this.level = effectiveLevel
-
-        return this
     }
 }
