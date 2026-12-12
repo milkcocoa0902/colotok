@@ -23,4 +23,23 @@ actual class ConsoleProviderConfig actual constructor() : ProviderConfig, Provid
     override var infoLevelColor: AnsiColor = LogLevel.INFO.color
     override var warnLevelColor: AnsiColor = LogLevel.WARN.color
     override var errorLevelColor: AnsiColor = LogLevel.ERROR.color
+
+    override fun withEnv(pName: String, env: Map<String, String>) {
+        val envColorize = env.get("${pName}__CONSOLE_COLORIZE")?.lowercase()?.toBooleanStrictOrNull()
+        val envTraceColor = env.get("${pName}__CONSOLE_COLOR__TRACE")?.uppercase()?.let(AnsiColor::valueOf)
+        val envDebugColor = env.get("${pName}__CONSOLE_COLOR__DEBUG")?.uppercase()?.let(AnsiColor::valueOf)
+        val envInfoColor = env.get("${pName}__CONSOLE_COLOR__INFO")?.uppercase()?.let(AnsiColor::valueOf)
+        val envWarnColor = env.get("${pName}__CONSOLE_COLOR__WARN")?.uppercase()?.let(AnsiColor::valueOf)
+        val envErrorColor = env.get("${pName}__CONSOLE_COLOR__ERROR")?.uppercase()?.let(AnsiColor::valueOf)
+
+
+        colorize = envColorize ?: colorize
+        traceLevelColor = envTraceColor ?: traceLevelColor
+        debugLevelColor = envDebugColor ?: debugLevelColor
+        infoLevelColor = envInfoColor ?: infoLevelColor
+        warnLevelColor = envWarnColor ?: warnLevelColor
+        errorLevelColor = envErrorColor ?: errorLevelColor
+
+        super.withEnv(pName, env)
+    }
 }

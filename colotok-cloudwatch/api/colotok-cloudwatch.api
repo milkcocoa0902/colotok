@@ -80,5 +80,6 @@ public final class com/milkcocoa/info/colotok/core/provider/cloudwatch/Cloudwatc
 	public final fun setLogGroup (Ljava/lang/String;)V
 	public final fun setLogStream (Ljava/lang/String;)V
 	public fun setMetricsSpec (Lcom/milkcocoa/info/colotok/core/metrics/MetricsCollectorSpec;)V
+	public fun withEnv (Ljava/lang/String;Ljava/util/Map;)V
 }
 
