@@ -50,6 +50,17 @@ object LogLevel {
         "OFF",
         AnsiColor.BLACK
     )
+
+    fun of(name: String): Level = when (name.lowercase()) {
+            TRACE.name.lowercase() -> TRACE
+            DEBUG.name.lowercase() -> DEBUG
+            INFO.name.lowercase() -> INFO
+            WARN.name.lowercase() -> WARN
+            ERROR.name.lowercase() -> ERROR
+            OFF.name.lowercase() -> OFF
+            else -> throw IllegalArgumentException()
+        }
+
 }
 
 fun Level.isEnabledForTrace() = isEnabledFor(LogLevel.TRACE)
