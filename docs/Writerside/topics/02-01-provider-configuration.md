@@ -15,7 +15,7 @@ choose different level and formatter defaults, as listed in the [official plugin
 | `formatter` | Formatter to use | `DetailTextFormatter` |
 | `metricsSpec` | How to collect metrics (`Inherit`, `Explicit`, `NoOp`) | `MetricsCollectorSpec.Inherit` |
 | `enableInternalMetricsLogging` | Whether to log metrics as internal records (`LogRecord.Metrics`) | `false` |
-| `autoFlash` | Periodic `flush()` configuration | `ProviderConfig.AutoFlash.Enabled()` (30 seconds) |
+| `autoFlash` | Periodic `flush()` configuration | `ProviderConfig.AutoFlash.Enabled()` (30 seconds), except for `ConsoleProvider` on JS/Node |
 
 ### Periodic flushing
 
@@ -23,20 +23,60 @@ Set `autoFlash` when constructing the provider. Use `ProviderConfig.AutoFlash.En
 to set a custom interval greater than 15 seconds, or `ProviderConfig.AutoFlash.Disabled` to
 disable periodic flushing.
 
-On Node.js, the periodic timer can keep the process running while the provider is open. Shut down
-the logging context when the application finishes. For a short-lived command that manages flushing
-explicitly, configure the provider as follows.
+The JS/Node `ConsoleProvider` always disables periodic flushing when it is constructed.
+On Node.js, timers from providers that support periodic flushing can keep the process running.
+Shut down the logging context when the application finishes. To disable the timer for a provider
+that supports it, set `autoFlash` in its configuration.
 
 ```kotlin
+import com.milkcocoa.info.colotok.core.provider.builtin.stream.StreamProvider
 import com.milkcocoa.info.colotok.core.provider.details.ProviderConfig
 
-ConsoleProvider {
+val provider = StreamProvider {
     autoFlash = ProviderConfig.AutoFlash.Disabled
 }
 ```
 
 Disabling periodic flushing still allows explicit `flush()` and the final flush during graceful
 shutdown.
+
+### Environment variable configuration
+
+Call `ProviderConfig.withEnv(pName, env)` before constructing the provider. Pass the environment
+as a `Map<String, String>` and choose a prefix for that provider. Keys match the prefix exactly,
+so distinct prefixes let you configure multiple providers independently. On JVM, for example,
+start the application with `CONSOLE__LOG_LEVEL=INFO` and `CONSOLE__CONSOLE_COLORIZE=false`.
+
+```kotlin
+import com.milkcocoa.info.colotok.core.provider.builtin.console.ConsoleProvider
+import com.milkcocoa.info.colotok.core.provider.builtin.console.ConsoleProviderConfig
+
+val config = ConsoleProviderConfig().apply {
+    withEnv("CONSOLE", System.getenv())
+}
+val provider = ConsoleProvider(config)
+```
+
+Common keys use the prefix in place of `<prefix>`.
+
+| Key | Accepted values and behavior |
+| :--- | :--- |
+| `<prefix>__LOG_LEVEL` | `TRACE`, `DEBUG`, `INFO`, `WARN`, `ERROR`, or `OFF`, case-insensitive. An unknown name throws `IllegalArgumentException`. |
+| `<prefix>__LOG_LEVEL_VALUE` | A Kotlin `Int` threshold. Standard level values are 0, 10, 20, 30, 40, and 50 in the order above. For example, 25 accepts `WARN` and `ERROR` from the standard logging methods. |
+| `<prefix>__AUTOFLASH` | `true` or `false`, case-insensitive. Enabling without an interval keeps an existing enabled interval or starts at 30 seconds. Disabling ignores the interval. |
+| `<prefix>__AUTOFLASH_INTERVAL_SECONDS` | A whole number of seconds greater than 15 when applied. Setting only the interval updates a provider whose periodic flushing is already enabled. |
+
+Use one log-level key per provider. A level name supplied together with a parseable numeric level
+throws `IllegalArgumentException`. Missing keys and unparseable numeric or boolean values leave
+the corresponding setting as configured. An interval of 15 seconds or less throws
+`IllegalArgumentException` when applied.
+
+On JVM, the console provider also reads these keys.
+
+| Key | Accepted values |
+| :--- | :--- |
+| `<prefix>__CONSOLE_COLORIZE` | `true` or `false`, case-insensitive. |
+| `<prefix>__CONSOLE_COLOR__<LEVEL>` | Use `TRACE`, `DEBUG`, `INFO`, `WARN`, or `ERROR` in the key. Values are `BLACK`, `RED`, `GREEN`, `YELLOW`, `BLUE`, `MAGENTA`, `CYAN`, or `WHITE`, case-insensitive. An unknown color throws `IllegalArgumentException`. |
 
 ## Log levels and filtering
 
@@ -129,15 +169,17 @@ with an increasing suffix: for example, `test.log.1`, `test.log.2`, and so on. W
 existing directory, the active file is `application.log` inside that directory.
 
 #### SizeBaseRotation
-This rotation is checked after writes and explicit flushes. It runs when the file size is greater than `size` bytes.
+This rotation is checked after writes and when a flush closes an open sink. It runs when the file
+size is greater than `size` bytes.
 
 ```Kotlin
 rotation = SizeBaseRotation(size = 8192L)
 ```
 
 #### DateBaseRotation
-This rotation is checked after writes and explicit flushes. It runs when the file's creation time (or, when unavailable, last modified
-time) is at least `period` old. Without either timestamp it does not rotate. There is no background rotation timer.
+This rotation is checked after writes and when a flush closes an open sink. It runs when the file's
+creation time (or, when unavailable, last modified time) is at least `period` old. Rotation requires
+one of those timestamps. A periodic flush can trigger a rotation check while the sink is open.
 ```Kotlin
 import kotlin.time.Duration.Companion.days
 
@@ -171,6 +213,9 @@ Providers process queued records asynchronously. Call `flush()` while a Provider
 wait for accepted records and flush its output. `close()` starts graceful shutdown; `join()`
 waits for worker termination and resource cleanup. Use `ColotokLoggerContext.shutdown()` to
 shut down all Providers in a Context.
+
+An explicit flush failure is returned to its caller, and the provider continues processing.
+If the final flush during graceful shutdown fails, `join()` reports the failure after cleanup.
 
 Once shutdown starts, `flush()` throws `ProviderClosedException`. If the Provider recorded a
 processing or cleanup failure, lifecycle methods report that original failure instead.

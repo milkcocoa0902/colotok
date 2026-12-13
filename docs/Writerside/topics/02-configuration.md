@@ -121,8 +121,8 @@ Configure Context metrics with `withMetrics()`, then register Providers with `ad
 Registration selects each Provider's effective collector from the Context and its `metricsSpec`.
 `withMetrics()` sets the Context collector used for subsequent registrations.
 
-The following lifecycle contract applies to 1.0.0. A logger uses its context's
-providers; stopping the context stops those destinations for all loggers that share them.
+A logger uses its context's providers. Stopping the context stops those destinations for all
+loggers that share them.
 `shallowCopy()` also shares Provider instances, so stopping a copied context affects the original
 context's shared destinations. Copies do not have independent provider lifetimes.
 
@@ -240,7 +240,8 @@ The next periodic flush, explicit `flush()`, or graceful shutdown retries that b
 records do not trigger publication while the buffer is full.
 
 Periodic flushing lets a low-volume provider publish a batch before it reaches its threshold.
-The built-in providers default to a 30-second interval. See [Provider configuration](02-01-provider-configuration.md)
+The built-in providers default to a 30-second interval. The JS/Node console provider always
+disables periodic flushing. See [periodic flushing](02-01-provider-configuration.md#periodic-flushing)
 for interval settings and Node.js shutdown behavior.
 
 The `flush(timeout)` timeout includes waiting to enqueue the marker and waiting for its processing; the default is one second. A timeout does not undo an already enqueued marker or confirm remote delivery.

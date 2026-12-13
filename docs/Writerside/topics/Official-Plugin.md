@@ -19,7 +19,7 @@ capacity. A regular `Provider` uses its best-effort, non-blocking `write()` meth
 
 ```kotlin
 // Gradle Kotlin DSL
-implementation("io.github.milkcocoa0902:colotok-coroutines:1.0.0")
+implementation("io.github.milkcocoa0902:colotok-coroutines:1.0.1")
 ```
 
 **Usage**: The plugin provides async versions of all standard logging methods:
@@ -70,7 +70,7 @@ The `colotok-cloudwatch` plugin provides integration with Amazon CloudWatch Logs
 
 ```kotlin
 // Gradle Kotlin DSL
-implementation("io.github.milkcocoa0902:colotok-cloudwatch:1.0.0")
+implementation("io.github.milkcocoa0902:colotok-cloudwatch:1.0.1")
 ```
 
 **Usage**: Configure the CloudWatch provider with your AWS credentials and log group/stream information:
@@ -155,10 +155,10 @@ The `colotok-slf4j` and `colotok-slf4j2` plugins allow Colotok to be used as an 
 // Gradle Kotlin DSL
 
 // For SLF4J 1.7.x
-implementation("io.github.milkcocoa0902:colotok-slf4j:1.0.0")
+implementation("io.github.milkcocoa0902:colotok-slf4j:1.0.1")
 
 // For SLF4J 2.x
-implementation("io.github.milkcocoa0902:colotok-slf4j2:1.0.0")
+implementation("io.github.milkcocoa0902:colotok-slf4j2:1.0.1")
 ```
 
 Each binding exposes its matching `slf4j-api` major as a transitive compile dependency. Do not add
@@ -209,7 +209,7 @@ The `colotok-loki` plugin provides integration with Grafana Loki, allowing you t
 
 ```kotlin
 // Gradle Kotlin DSL
-implementation("io.github.milkcocoa0902:colotok-loki:1.0.0")
+implementation("io.github.milkcocoa0902:colotok-loki:1.0.1")
 ```
 
 **Usage**: Configure the Loki provider with your Loki server information:
