@@ -38,7 +38,7 @@ jobs:
             url: ${{ steps.deployment.outputs.page_url }}
         steps:
             - name: Download checked documentation
-              uses: actions/download-artifact@v4.3.0
+              uses: actions/download-artifact@v8.0.2
               with:
                   name: docs
                   path: artifacts
@@ -47,7 +47,7 @@ jobs:
               run: unzip -O UTF-8 -qq artifacts/webHelpCD2-all.zip -d dir
 
             - name: Setup Pages
-              uses: actions/configure-pages@v5.0.0
+              uses: actions/configure-pages@v6.0.0
 
             - name: Upload Pages artifact
               uses: actions/upload-pages-artifact@v5.0.0
@@ -56,4 +56,4 @@ jobs:
 
             - name: Deploy to GitHub Pages
               id: deployment
-              uses: actions/deploy-pages@v4.0.5
+              uses: actions/deploy-pages@v5.0.1

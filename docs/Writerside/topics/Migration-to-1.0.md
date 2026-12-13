@@ -1,6 +1,7 @@
 # Migrating from Colotok 0.5.0 to 1.0.0
 
 This guide describes the source and behavior changes when upgrading from 0.5.0 to 1.0.0.
+For changes introduced in 1.0.1, see the [1.0.1 release notes](Release-Notes-1.0.1.md).
 Update all Colotok modules together and rebuild your application and custom providers.
 
 ```kotlin

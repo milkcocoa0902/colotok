@@ -19,7 +19,7 @@ capacity. A regular `Provider` uses its best-effort, non-blocking `write()` meth
 
 ```kotlin
 // Gradle Kotlin DSL
-implementation("io.github.milkcocoa0902:colotok-coroutines:1.0.0")
+implementation("io.github.milkcocoa0902:colotok-coroutines:1.0.1")
 ```
 
 **Usage**: The plugin provides async versions of all standard logging methods:
@@ -70,7 +70,7 @@ The `colotok-cloudwatch` plugin provides integration with Amazon CloudWatch Logs
 
 ```kotlin
 // Gradle Kotlin DSL
-implementation("io.github.milkcocoa0902:colotok-cloudwatch:1.0.0")
+implementation("io.github.milkcocoa0902:colotok-cloudwatch:1.0.1")
 ```
 
 **Usage**: Configure the CloudWatch provider with your AWS credentials and log group/stream information:
@@ -115,11 +115,13 @@ val logger = ColotokLoggerContext()
 logger.info("This log will be sent to CloudWatch")
 ```
 
-**Buffering and Flushing**: The CloudWatch provider buffers logs to improve performance. Publication is attempted when the buffer reaches the configured threshold (`bufferSize`), when you explicitly call `flush()`, and during graceful shutdown. There is no timer-based automatic flush, so low-volume logs can remain buffered until an explicit flush or graceful shutdown. After a failed attempt, the retained buffer is retried at later threshold multiples, when the buffer first reaches its retention limit, or on a flush.
+The CloudWatch provider attempts to publish at `bufferSize` multiples, at the retention limit,
+on explicit `flush()`, and during graceful shutdown. Its periodic flush defaults to 30 seconds.
 At full retention capacity, the Provider keeps the buffered batch and drops new records.
-Retry that batch with `flush()` or graceful shutdown; incoming records do not trigger publication
-while the buffer is full. A flush failure is reported to the caller and puts the Provider in its
-failed state. Subsequent lifecycle calls report the original failure.
+The next periodic flush, explicit `flush()`, or graceful shutdown retries that batch. Incoming
+records do not trigger publication while the buffer is full. An explicit `flush()` failure
+returns the error to the caller and leaves the batch available for retry. If the final flush
+during graceful shutdown fails, `join()` reports that failure.
 
 ```kotlin
 // Get a reference to the provider
@@ -153,10 +155,10 @@ The `colotok-slf4j` and `colotok-slf4j2` plugins allow Colotok to be used as an 
 // Gradle Kotlin DSL
 
 // For SLF4J 1.7.x
-implementation("io.github.milkcocoa0902:colotok-slf4j:1.0.0")
+implementation("io.github.milkcocoa0902:colotok-slf4j:1.0.1")
 
 // For SLF4J 2.x
-implementation("io.github.milkcocoa0902:colotok-slf4j2:1.0.0")
+implementation("io.github.milkcocoa0902:colotok-slf4j2:1.0.1")
 ```
 
 Each binding exposes its matching `slf4j-api` major as a transitive compile dependency. Do not add
@@ -207,7 +209,7 @@ The `colotok-loki` plugin provides integration with Grafana Loki, allowing you t
 
 ```kotlin
 // Gradle Kotlin DSL
-implementation("io.github.milkcocoa0902:colotok-loki:1.0.0")
+implementation("io.github.milkcocoa0902:colotok-loki:1.0.1")
 ```
 
 **Usage**: Configure the Loki provider with your Loki server information:
@@ -256,11 +258,13 @@ logger.info("This log will be sent to Loki")
 Loki and CloudWatch use the timestamp captured by the original logging call, not the later publish time.
 Injected Loki clients are not closed by the provider; the caller must close them after provider shutdown.
 
-**Buffering and Flushing**: The Loki provider buffers logs to improve performance. Publication is attempted when the buffer reaches the configured threshold (`bufferSize`), when you explicitly call `flush()`, and during graceful shutdown. There is no timer-based automatic flush, so low-volume logs can remain buffered until an explicit flush or graceful shutdown. After a failed attempt, the retained buffer is retried at later threshold multiples, when the buffer first reaches its retention limit, or on a flush.
+The Loki provider attempts to publish at `bufferSize` multiples, at the retention limit,
+on explicit `flush()`, and during graceful shutdown. Its periodic flush defaults to 30 seconds.
 At full retention capacity, the Provider keeps the buffered batch and drops new records.
-Retry that batch with `flush()` or graceful shutdown; incoming records do not trigger publication
-while the buffer is full. A flush failure is reported to the caller and puts the Provider in its
-failed state. Subsequent lifecycle calls report the original failure.
+The next periodic flush, explicit `flush()`, or graceful shutdown retries that batch. Incoming
+records do not trigger publication while the buffer is full. An explicit `flush()` failure
+returns the error to the caller and leaves the batch available for retry. If the final flush
+during graceful shutdown fails, `join()` reports that failure.
 
 ```kotlin
 // Get a reference to the provider
