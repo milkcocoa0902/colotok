@@ -2,6 +2,8 @@
 
 Colotok is a Kotlin Multiplatform logging library.
 
+See the [1.0.1 release notes](Release-Notes-1.0.1.md) for changes and upgrade instructions.
+
 ## Features
 
 - Console, file, and stream output
@@ -19,7 +21,7 @@ For a JVM or Android project, add the core dependency:
 
 ```kotlin
 dependencies {
-    implementation("io.github.milkcocoa0902:colotok:1.0.0")
+    implementation("io.github.milkcocoa0902:colotok:1.0.1")
 }
 ```
 
@@ -29,7 +31,7 @@ For a Kotlin Multiplatform project, add the root artifact to `commonMain`:
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.milkcocoa0902:colotok:1.0.0")
+            implementation("io.github.milkcocoa0902:colotok:1.0.1")
         }
     }
 }
@@ -37,7 +39,7 @@ kotlin {
 
 The core module, `colotok-coroutines`, and `colotok-loki` support JVM, Android, JS/Node,
 `iosArm64`, `iosSimulatorArm64`, and `macosArm64`. Apple x86 targets (`iosX64` and `macosX64`)
-are not supported in 1.0.0. Gradle module metadata selects the target-specific variant from the
+are not supported in 1.0.1. Gradle module metadata selects the target-specific variant from the
 common dependency; do not add target-suffixed coordinates manually.
 
 ## Integration modules
@@ -46,11 +48,11 @@ Colotok provides several plugins to extend its functionality:
 
 |       plugin       |                      artifact                      |             feature             |    Platform    |
 |:------------------:|:--------------------------------------------------:|:-------------------------------:|:--------------:|
-| colotok-coroutines | `io.github.milkcocoa0902:colotok-coroutines:1.0.0` |        coroutine support        | Multi Platform |
-|   colotok-slf4j    |   `io.github.milkcocoa0902:colotok-slf4j:1.0.0`    | SLF4J 1.7.x bindings (JVM only) |      JVM       |
-|   colotok-slf4j2   |   `io.github.milkcocoa0902:colotok-slf4j2:1.0.0`   |  SLF4J 2.x bindings (JVM only)  |      JVM       |
-| colotok-cloudwatch | `io.github.milkcocoa0902:colotok-cloudwatch:1.0.0` |   send logs to AWS CloudWatch   |      JVM       |
-|    colotok-loki    |    `io.github.milkcocoa0902:colotok-loki:1.0.0`    |    send logs to Grafana Loki    | Multi Platform |
+| colotok-coroutines | `io.github.milkcocoa0902:colotok-coroutines:1.0.1` |        coroutine support        | Multi Platform |
+|   colotok-slf4j    |   `io.github.milkcocoa0902:colotok-slf4j:1.0.1`    | SLF4J 1.7.x bindings (JVM only) |      JVM       |
+|   colotok-slf4j2   |   `io.github.milkcocoa0902:colotok-slf4j2:1.0.1`   |  SLF4J 2.x bindings (JVM only)  |      JVM       |
+| colotok-cloudwatch | `io.github.milkcocoa0902:colotok-cloudwatch:1.0.1` |   send logs to AWS CloudWatch   |      JVM       |
+|    colotok-loki    |    `io.github.milkcocoa0902:colotok-loki:1.0.1`    |    send logs to Grafana Loki    | Multi Platform |
 
 ## Kotlin serialization
 
@@ -58,7 +60,7 @@ Structured logging requires the Kotlin serialization compiler plugin because mes
 `@Serializable`. The `colotok` artifact already exposes the serialization runtime required by its
 public API, so a separate runtime dependency is normally unnecessary.
 
-Colotok 1.0.0 is built with Kotlin/KGP **2.4.21**. Use Kotlin 2.4.21 for JS/Node:
+Colotok 1.0.1 is built with Kotlin/KGP **2.4.21**. Use Kotlin 2.4.21 for JS/Node:
 Kotlin 2.3.21 cannot read the JS KLIB ABI produced by 2.4.21.
 See [compiler compatibility](https://github.com/milkcocoa0902/colotok/blob/develop/quality/consumers/README.md#compiler-compatibility) for the tested compiler and platform combinations.
 

@@ -6,11 +6,10 @@ A custom provider connects Colotok to a destination that is not built in. Use `P
 
 ## Dependencies
 
-Add the core and coroutine artifacts at the same version. Use a release that provides
-`ProviderConfig.autoFlash` for the example below.
+Add the core and coroutine artifacts at the same version.
 
 ```kotlin
-val colotokVersion = "<release-version>"
+val colotokVersion = "1.0.1"
 
 dependencies {
     implementation("io.github.milkcocoa0902:colotok:$colotokVersion")
@@ -57,7 +56,9 @@ class WebhookProviderConfig : AsyncProviderConfig {
 
 `bufferSize` is the threshold at which Colotok attempts a batch publish. Its valid range is `1..4096`.
 The example also attempts a flush every 30 seconds. Set `autoFlash` to
-`ProviderConfig.AutoFlash.Disabled` to disable periodic flushing.
+`ProviderConfig.AutoFlash.Disabled` to disable periodic flushing. When upgrading a custom config
+from 1.0.0, implement `autoFlash` and rebuild the provider against 1.0.1.
+See the [1.0.1 release notes](Release-Notes-1.0.1.md#upgrading-custom-providers).
 
 ## Implement the provider
 
@@ -122,7 +123,7 @@ suspend fun stopLogging() {
 
 ## Delivery and lifecycle contract
 
-These lifecycle rules describe the 1.0.0 API; see [Migrating to 1.0](Migration-to-1.0.md)
+See [Migrating to 1.0](Migration-to-1.0.md)
 for changes from the published 0.5.0 API.
 
 - `write` accepts records only while the provider is open. Logger attributes and MDC have already been snapshotted when the provider receives a record.
@@ -182,7 +183,7 @@ interface alone does not provide them. See the [IProvider migration notes](Migra
 ## Public extension points
 
 `IProvider.channel`, `job`, and `coroutineScope`, `LogRecord.Pin`, and
-`Provider.effectiveMetricsCollector` remain public in 1.0.0. Use them when implementing or integrating Providers. Application code should use `write()`, `flush()`, `close()` / `join()`, and
+`Provider.effectiveMetricsCollector` are public extension points. Use them when implementing or integrating Providers. Application code should use `write()`, `flush()`, `close()` / `join()`, and
 `forceShutdown()` to preserve the lifecycle contract.
 
 The base `Provider` owns its channel and worker. Sending directly to the channel bypasses the

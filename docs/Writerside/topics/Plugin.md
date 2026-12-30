@@ -21,7 +21,7 @@ Add the coroutine module to `commonMain`:
 
 ```kotlin
 commonMain.dependencies {
-    implementation("io.github.milkcocoa0902:colotok-coroutines:1.0.0")
+    implementation("io.github.milkcocoa0902:colotok-coroutines:1.0.1")
 }
 ```
 
